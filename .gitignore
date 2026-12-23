@@ -1,0 +1,6 @@
+._*
+.DS_Store
+build/
+out/
+__pycache__/
+.venv/

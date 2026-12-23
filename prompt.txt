@@ -1,0 +1,7 @@
+ this repo contains a song, machine-derived stats for it, another (audio-enabled) LLM's description of the vibe and sound, and the
+  lyrics. I have a decent variety of tools for video-as-code installed (blender, etc.). if there are any tools I haven't installed that
+  you'd like to add, let me know; use uv for python projects, initialize a repo and commit as you go. I'd like to see what you come up
+  with as a music video for the song based on the information you have about it and your reading of the lyrics. be creative and
+  ambitious. text is fine, animation is fine, mixing them is fine, any visual identity/identities is fine--just don't be generic. work
+  unattended; you'll get a ping to restart if you hit my usage limit. I want to push you to see what you come up with given creative
+  freedom. there are no wrong answers, I hope you can have fun with it. :)
