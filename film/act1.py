@@ -56,7 +56,7 @@ def outside(e, t):
             r -= pit * w / r / tau; i += 1
     bang = t > 27.32
     if bang: s.clear(0xFF000000)
-    if t < 19.6: finger(s, 'with something changed', 960, 1010, 58, ss(15.8, 17.9, t), w=8)
+    if 15.7 < t < 19.6: s.drawRect(RC(0, 925, W, 160), P(1)); finger(s, 'with something changed', 960, 1010, 58, ss(15.8, 17.9, t), w=8)
     e.glass(t, wind=(26, 5) if bang else (0, 0), release=.93 if bang else .5, erode=.035 if bang else 0, boil=5 + 10 * dis)
     return e.finish(t, weave=shake(t, 26 * max(0, 1 - (t - 27.32) * 1.2)) if bang else (0, 0), ca=.02 * dis, expo=1.05)
 MAR = onsets('other', 29.2, 36.4, .3)
@@ -73,7 +73,7 @@ def ashes(e, t):
         s.clear(0xFF000000); rays(s, 960, 560, 22, t * .12, .2); i, d = since(MAR, t); b = 1 + .025 * max(0, 1 - d * 6)
         gel(g, (1, .62, .22), (.85, .12, .06))
         with at(s, 960, 540, b):
-            A = 'PHANTASMOPLASM'; n = int(ss(33.0, 34.4, t) * len(A) + .99); f = font('play', 172); wd = f.measureText(A); x = -wd / 2
+            A = 'PHANTASMOPLASM'; n = int(ss(33.0, 34.4, t) * len(A) + .99); f = font('play', 148); wd = f.measureText(A); x = -wd / 2
             for j, ch in enumerate(A):
                 if j < n: s.drawString(ch, x, -110 - 46 * sin(j / 13 * pi), f, P(1))
                 x += f.measureText(ch)
@@ -148,11 +148,11 @@ def patter(e, t):
     elif t < 65.42:
         gel(g, (1, .85, .6), (.6, .3, .1)); ground(s, gy); i = int(clamp((t - 63.35) / .464, 0, 4)); z = 1 + i * .23; hatted(s, 460, gy + 6, 1.35, 3, mouth=i * .22, look=1, lean=-i * 7); camera(s, 1560 - i * 135, gy + i * 60, z, tw, bird=1, aperture=.16 + i * .05, look=(-1, 0), step=t * 13); caption(s, 9, t, y=1000, size=80)
     else:
-        z = 1 + 9 * ss(65.4, 66.9, t) ** 2; gel(g, (1, .3, .1), (.35, 0, .02)); s.clear(0xFFFFFFFF); eye(s, 960, 540, 250 * z, (0, 0), 0, .16 + .3 * ss(66.2, 66.9, t)); W6 = [('GET', 960, 200, 230), ('THAT', 420, 430, 250), ('THING', 1420, 560, 270), ('OUT', 400, 720, 280), ('OF MY', 960, 850, 200), ('FACE!', 960, 760, 640)]; T6 = [65.42, 65.64, 65.89, 66.15, 66.31, 66.62]
+        z = 1 + 9 * ss(65.4, 66.9, t) ** 2; gel(g, (1, .3, .1), (.35, 0, .02)); s.clear(0xFFFFFFFF); eye(s, 960, 540, 250 * z, (0, 0), 0, .16 + .3 * ss(66.2, 66.9, t)); W6 = [('GET', 960, 200, 230), ('THAT', 420, 430, 250), ('THING', 1420, 560, 270), ('OUT', 400, 720, 280), ('OF MY', 960, 850, 200), ('FACE!', 960, 710, 640)]; T6 = [65.42, 65.64, 65.89, 66.15, 66.31, 66.62]
         for (q, x, y, z6), a in zip(W6, T6):
             if t >= a:
                 if q == 'FACE!': s.clear(0xFF000000)
-                k = 1 + .5 * (1 - out(a, a + .12, t)); f = font('play', z6).getPath if 0 else None; text(s, q, x, y, z6, 'play', P(1, z6 * .12), .5, sc=k) if q != 'FACE!' else None; text(s, q, x, y, z6, 'play', P(0 if q != 'FACE!' else 1), .5, sc=k)
+                k = 1 + .5 * (1 - out(a, a + .12, t)); f = font('play', z6).getPath if 0 else None; text(s, q, x, y, z6, 'play', P(1, z6 * .12), .5, sc=k) if q != 'FACE!' else None; text(s, q, x, y, z6 if q != 'FACE!' else 500, 'play', P(0 if q != 'FACE!' else 1), .5, sc=k)
         wv = shake(t, 34 * ss(65.4, 66.6, t))
     e.glass(t, release=.25, boil=4); return e.finish(t, weave=wv, flash=max(0, 1 - abs(t - 66.92) * 9) if t > 66.7 else 0)
 POPS = [66.92, 67.40, 67.73, 68.18, 68.55, 69.09, 69.55, 70.0, 70.45, 71.13, 71.5, 72.05, 72.4]
@@ -164,7 +164,7 @@ def plates(e, t):
         shed(s, [230, -230, 0, 260, -200][k], 500, 1.55, tw, mouth=.9, kind=sk, arms=(50, 50), flap=1, look=((-1) ** i * .8, .5)); hatted(s, [-190, 190, 0, -210, 150][k], 420, 1.35 if k != 2 else 1.1, k, mouth=1, look=0)
     s.restore(); text(s, ['No. 1', 'No. 13', 'No. 40', 'No. 7', 'No. 666', 'No. 0'][i % 6], 960, 1032, 34, 'cas', P(1), .5)
     if i % 2: a = e.arr['sand']; a[..., :3] = 255 - a[..., :3]
-    e.glass(t, release=.12, boil=6, light=1.3); return e.finish(t, flash=max(0, .95 - d * 7), weave=shake(t, 30 * max(0, 1 - d * 5)), ca=.01)
+    e.glass(t, release=.12, boil=6, light=1.3); return e.finish(t, flash=max(0, 1 - d * 9), weave=shake(t, 30 * max(0, 1 - d * 5)), ca=.01)
 FINE = ('By having a face you agree. By having had a face you agree. The Company shall not be liable for hauntings. You retain ownership of your likeness except as used. We may show your dead friends to your living ones. '
         'Souls are provided as is. To opt out of memory, forget. Your silence is content. Your content is silence. Clause nine was here. Nobody has read this far; hello. ')
 def terms(e, t):
@@ -181,7 +181,7 @@ def terms(e, t):
         s.restore()
         if t < 75.5: s.drawRect(RC(ux, 330, 800, 270), P(0)); fit(s, 'TERMS', 960, 450, 640, 'play', P(1), 150) if t > 74.09 else 0; fit(s, 'OF SOULS', 960, 575, 640, 'play', P(1), 130) if t > 74.67 else 0
         else:
-            s.drawRect(RC(ux, 380, 800, 330), P(0)); s.drawRect(RC(ux + 90, 480, 110, 110), P(1, 9)); s.drawPath(poly([(ux + 105, 530), (ux + 140, 575), (ux + 230, 450)]), P(1, 16)); text(s, 'agree', ux + 400, 582, 150, 'play', P(1)); k = ss(76.75, 77.6, t); ix, iy = ux + 310, 527
+            s.drawRect(RC(ux, 380, 800, 330), P(0)); s.drawRect(RC(ux + 90, 480, 110, 110), P(1, 9)); s.drawPath(poly([(ux + 105, 530), (ux + 140, 575), (ux + 230, 450)]), P(1, 16)); text(s, 'agree', ux + 375, 574, 108, 'play', P(1)); k = ss(76.75, 77.6, t); ix, iy = ux + 310, 527
             cx, cy = lerp(ix, 1750, k), lerp(iy, 130, k) - 60 * sin(k * pi); beam_I(s, cx, cy, 116, 34, 1 if k == 0 else 0, 2.4, 22) if k == 0 else (s.drawCircle(cx, cy, 92, P(1)), beam_I(s, cx, cy, 116, 34, 0, 2.4, 22))
             r = ss(75.9, 76.7, t)                           # a claw comes for the I in "I agree"
             for q in (-34, 0, 34): b = math.radians(150 + q + 20); s.drawPath(smooth([(lerp(2050, cx + 190, r), lerp(-100, cy - 110, r)), (lerp(2050, cx + 110, r) + q, lerp(-100, cy - 80, r) + q), (lerp(2050, cx + 50, r) + q * .3, lerp(-100, cy, r) + q)]), P(1, 24))
@@ -201,16 +201,16 @@ def terms(e, t):
                 j = (abs(a - 4) + abs(b - 2)) * .06; q = ss(82.1 + j, 82.7 + j, t); xx, yy = lerp(x, 960, q), lerp(y - 22, 540, q); q < 1 and beam_I(s, xx, yy, 56, 10, 0, 2.8, rot=q * 200)
         r = 330 * back(82.3, 82.9, t); r > 5 and eye(s, 960, 540, r, (0, 0), 0, .16 + .1 * k)
         if t < 82.3: text(s, 'Facebook', 960, 610, 230, 'play', P(1, 50), .5); text(s, 'Facebook', 960, 610, 230, 'play', P(0), .5)
-        elif t > 82.68: caption(s, 12, t, y=1040, size=90, sub=slice(12, 15))
+        elif t > 82.3: s.drawRect(RC(0, 900, W, 180), P(1)); caption(s, 12, t, y=1015, size=96, sub=slice(11, 15))
         if t > 83.32:
             q = back(83.32, 83.5, t); o.drawCircle(1500, 190, 78 * q, P(col=(1, .12, .1))); text(o, '1', 1500, 222, 92 * q, 'play', P(1), .5)
     e.glass(t, release=.2, boil=4); return e.finish(t, weave=(1.2 * sin(t * 11), 0))
 def gone(e, t):
-    s, g, o = e.layers(1); gel(g, (.5, .62, .95), (.08, .1, .35), 960, 430, 700); fl = .9 + .1 * sin(t * 23) * sin(t * 7); a = ss(84.9, 85.9, t)
+    s, g, o = e.layers(1); gel(g, (.5, .62, .95), (.2, .26, .7), 960, 430, 1300); fl = .9 + .1 * sin(t * 23) * sin(t * 7); a = ss(84.9, 85.9, t)
     s.drawRoundRect(RC(690, 90, 540, 640), 14, 14, P(0)); s.save(); s.clipRect(RC(690, 90, 540, 640)); s.drawRect(RC(690, 90, 540, 640), P(.42)); hatted(s, 960, 800, 1.5, 2, look=.1, mouth=.1)
     if a: s.drawRect(RC(690, 90, 540, 640), P(.42, a=a)); s.drawOval(skia.Rect.MakeLTRB(960 - 118, 145, 960 + 118, 460), P(0, a=a, blur=6)); s.drawPath(smooth([(770, 760), (780, 560), (890, 460), (1030, 460), (1140, 560), (1150, 760)]), P(0, a=a, blur=6))
     s.restore(); w = 'It’s there after you’re gone, you know'
-    finger(s, "It's there", 420, 860, 66, ss(84.2, 84.8, t), w=8); finger(s, "after you're gone,", 960, 860, 66, ss(84.95, 86.0, t), w=8); finger(s, 'you know', 1530, 860, 66, ss(86.05, 86.5, t), w=8)
+    finger(s, "It's there after you're gone, you know", 960, 880, 66, lerp(0, .26, ss(84.2, 84.8, t)) + .5 * ss(84.95, 85.95, t) + .24 * ss(86.05, 86.5, t), w=9)
     k = back(85.75, 86.05, t)
     if k > 0:
         with at(o, 960, 640, max(.01, k)): o.drawRoundRect(RC(-330, -52, 660, 104), 26, 26, P(col=(.93, .95, 1))); o.drawCircle(-275, 0, 30, P(col=(.95, .15, .12))); text(o, '1', -275, 14, 40, 'play', P(1), .5); text(o, 'It’s her birthday today. Say hello!', -225, 13, 37, 'casr', P(col=(.05, .06, .12)))
@@ -243,20 +243,20 @@ def reveal(e, t):
                 x = 960 + i * 34; y0 = 780 + 18 * (i * i % 5); s.drawPath(poly([(x, 1080), (x, lerp(1080, y0 + 40, q)), (x + 17 * (-1) ** i, lerp(1080, y0, q))]), P(0, 6)); q > .9 and s.drawCircle(x + 17 * (-1) ** i, y0 - 6, 9, P(0, 5))
         s.restore(); 
         for i, w in ((16, ws(16)), (17, ws(17)), (18, ws(18))):
-            if said(i) - .05 <= t < (said(i + 1) if i < 18 else 101.62) - .05: caption(o, i, t, y=1020, size=76, v=1.)
+            if said(i) - .05 <= t < (said(i + 1) if i < 18 else 101.62) - .05: (o.drawRect(RC(-50, 925, W + 100, 260), P(0, a=.88 * kk, blur=26)), caption(o, i, t, y=1035, size=70, v=.95, maxw=1850))
     else:
         emit = 0; d = t - 101.67; gel(g, (1, .85, .3), (1, .2, .05)); wv = shake(t, 50 * max(0, 1 - d * 2)); rays(s, 960, 540, 30, tw * .4, .4)
         for i in range(12): a = i / 12 * tau; shed(s, 960 + cos(a) * 760, 640 + sin(a) * 430, .55, tw + i, mouth=1, kind=i % 4, arms=(70, 70), flap=1)
-        T = [('ALL', 330, 101.62), ('THE', 640, 101.8), ('TIME!', 970, 102.0)]
+        T = [('ALL', 340, 101.62), ('THE', 610, 101.8), ('TIME!', 1000, 102.0)]
         for q, y, a in T:
-            if t >= a: sz = 330 if q != 'THE' else 270; k = 1 + .4 * (1 - out(a, a + .1, t)); text(s, q, 960, y - 20, sz, 'play', P(0, 70), .5, sc=k); text(s, q, 960, y - 20, sz, 'play', P(1), .5, sc=k)
-    e.glass(t, release=.35 if emit else .15, wind=(-10 * (1 - kk), 0), emit=emit, light=1.5 + 1.6 * glow + v * .8, boil=4 + 40 * (1 - kk), attack=.4 if t < 95.2 else .85); return e.finish(t, bloom=.5 + .3 * glow, weave=wv)
+            if t >= a: sz = {'ALL': 330, 'THE': 230, 'TIME!': 420}[q]; k = 1 + .4 * (1 - out(a, a + .1, t)); text(s, q, 960, y - 20, sz, 'play', P(0, 70), .5, sc=k); text(s, q, 960, y - 20, sz, 'play', P(1), .5, sc=k)
+    e.glass(t, release=.35 if emit else .15, wind=(-10 * (1 - kk), 0), emit=emit, light=(1.5 + 1.6 * glow + v * .8) if emit else .9, boil=4 + 40 * (1 - kk), attack=.4 if t < 95.2 else .85); return e.finish(t, bloom=.5 + .3 * glow, weave=wv)
 def sheydim(e, t):
     s, g, o = e.layers(0); tw = twos(t); bt = t / .4645; gy = 850; v = au('vocals', t)
     if t < 104.38:
         gel(g, (1, .55, .2), (.6, .02, .1)); rays(s, 960, 520, 24, tw * .2, .3); k = back(103.7, 103.95, t)
-        for q in (-1, 1): shed(s, 960 + q * 690, 1000, 1.25, tw, mouth=.1 + v * .7, kind=0 if q < 0 else 3, look=(-q, 0), arms=(60, 60), flap=sin(bt * pi), rot=q * 5 * sin(bt * pi))
-        if t < 103.7: [text(s, a, 960, y, 170, 'play', P(1), .5) for a, y, b in (('And that’s', 330, 102.28), ('my point!', 520, 102.64), ('We are', 760, 103.25)) if t > b]
+        for q in (-1, 1): shed(s, 960 + q * 740, 1010, 1.15, tw, mouth=.1 + v * .7, kind=0 if q < 0 else 3, look=(-q, 0), arms=(60, 60), flap=sin(bt * pi), rot=q * 5 * sin(bt * pi))
+        if t < 103.7: [(text(s, a, 960, y, 150, 'play', P(0, 60), .5), text(s, a, 960, y, 150, 'play', P(1), .5)) for a, y, b in (('And that’s', 330, 102.28), ('my point!', 520, 102.64), ('We are', 760, 103.25)) if t > b]
         else:
             with at(s, 960, 640, k): heb(s, 'שֵׁדִים', 0, 60, 470, P(0, 60)); heb(s, 'שֵׁדִים', 0, 60, 470); text(s, 'sheydim', 0, 270, 130, 'play', P(0, 40), .5); text(s, 'sheydim', 0, 270, 130, 'play', P(1), .5)
     elif t < 106.45:
@@ -274,3 +274,57 @@ def sheydim(e, t):
         if t > 107.75: [s.drawArc(skia.Rect.MakeLTRB(960 - r, 440 - r, 960 + r, 440 + r), a - 28, 56, False, P(.8, 8)) for r in [560 + 95 * ((t * 3 + i) % 4) for i in range(4)] for a in (0, 180)]
         ground(s, 905); caption(s, 22, t, y=1015, size=62)
     e.glass(t, release=.25, boil=4); return e.finish(t, weave=(1.2 * sin(t * 11), 0))
+MY = [111.2, 112.15, 113.24, 114.33, 115.42, 116.51, 117.6, 118.68, 119.4]
+def prof(kind, inset):
+    """half the screen, ending in a face; returns outline points facing right"""
+    P0 = [(0, -540), (-40, -470), (30, -400), (70, -300), (62, -230), (40, -190), (120, -70), (150, -30), (140, 0), (92, 14), (108, 44), (128, 70), (96, 88), (118, 112), (112, 146), (84, 170), (96, 215), (70, 268), (-40, 300), (-90, 360), (-70, 440), (-30, 540)]
+    P1 = [(-30, -540), (20, -500), (60, -430), (40, -400), (110, -330), (150, -230), (140, -130), (100, -70), (96, -40), (104, -10), (100, 20), (130, 50), (152, 90), (126, 104), (150, 130), (120, 146), (146, 172), (118, 210), (60, 260), (10, 330), (-20, 420), (-10, 540)]
+    return [(x + inset, y) for x, y in (P0, P1)[kind]]
+def canon(e, t):
+    s, g, o = e.layers(0); i, d = since(MY, t); v = au('vocals', t); pr = ss(110.5, 119.9, t); hot = pr
+    gel(g, (1, lerp(.72, .3, hot), lerp(.4, .08, hot)), (lerp(.3, .8, hot), .08, lerp(.4, .05, hot)), 960, 540, 1300)
+    a = ss(109.8, 110.3, t); b = ss(110.25, 110.9, t); gap = lerp(330, 150, pr ** 1.5)       # two faces; between them a vase, then a slit
+    for q, k, A in ((-1, 0, a), (1, 1, b)):
+        if A <= 0: continue
+        mo = v * (1 if (i + (q > 0)) % 2 == 0 or pr > .6 else .15) * 26
+        pts = [(x + (0), y + (mo * (1 if y > 100 else 0) if 80 < y < 300 else 0)) for x, y in prof(k, 0)]
+        with at(s, 960 + q * (gap + 700 * (1 - A)), 540 + 6 * sin(t * 6 + q), 1, 0):
+            s.scale(-q, 1); sh = smooth(pts); sh.lineTo(-1400, 560); sh.lineTo(-1400, -560); sh.close(); s.drawPath(sh, P(1)); eye(s, 8, -118, 46, (.8, 0), .0, .16) if k else (s.drawOval(skia.Rect.MakeLTRB(-20, -150, 52, -106), P(0)), s.drawCircle(26, -128, 19, P(1)))
+        n = max(0, int((t - 111.2) / .272)) if t > 111.2 else 0                       # the round piles up inside their heads
+        s.save(); s.clipRect(RC(0, 0, 960 - gap - 90, H) if q < 0 else RC(960 + gap + 90, 0, 900, H))
+        for j in range(min(n, 64)):
+            hh = rnd(j, q); sz = 34 + 60 * rnd(j, 7) * (1 - j / 90); y = 70 + (j * 137 % 960); x = (960 - gap - 330 - 640 * rnd(j, q, 3)) if q < 0 else (960 + gap + 330 + 640 * rnd(j, q, 3)); off = -q * ((t * 60 * (1 + rnd(j, 9))) % 200 - 100)
+            text(s, 'my voice' if (j + (q > 0)) % 2 == 0 else 'your voice', x + off, y, sz, 'cas', P(0, a=.95), .5)
+        s.restore()
+    for j, m in enumerate(MY):
+        u = (t - m) / 1.1
+        if 0 < u < 1: q = -1 if j % 2 == 0 else 1; [s.drawArc(skia.Rect.MakeLTRB(-R0 + 960 + q * gap * .8, 640 - R0, R0 + 960 + q * gap * .8, 640 + R0), (0 if q < 0 else 180) - 26, 52, False, P(.9 * (1 - u), 9)) for R0 in (u * 420, u * 420 + 40, u * 420 + 80)]
+    if t < 110.95 and t > 110.3: finger(s, 'your voice', 960, 200, 80, ss(110.3, 110.95, t), v=1, w=11)
+    if 111.15 < t < 112.6: finger(s, 'my voice', 960, 200, 80, ss(111.2, 111.9, t), v=1, w=11)
+    e.glass(t, release=.35, boil=4 + 10 * pr); return e.finish(t, ca=.012 * pr, weave=shake(t, 14 * pr * v), zoom=1 + .12 * pr)
+ALL = ' '.join(q['text'] for q in PH).replace('shaydeem', 'sheydim') + ' '
+PLK = onsets('other', 119.9, 127.6, .25); OH = [127.55, 128.3, 128.75, 129.45, 130.1, 130.55, 131.3, 131.95, 132.45, 132.93, 133.39, 133.84, 134.31]
+CR = [[(0, 0)] for _ in range(11)]
+for _i, _c in enumerate(CR):
+    _a = _i / 11 * tau + .3 * rnd(_i)
+    for _j in range(9): _a += .5 * (rnd(_i, _j) - .5); _c.append((_c[-1][0] + cos(_a) * 62, _c[-1][1] + sin(_a) * 62))
+def bowl(e, t):
+    """an incantation bowl, seen from above: writing to keep something in"""
+    s, g, o = e.layers(0); tw = twos(t); k = ss(119.9, 127.4, t) ** .8; i, d = since(OH, t); hit = max(0, 1 - d * 4) if i >= 0 else 0; br = t > 134.75
+    R0 = 505 * (1 + .05 * hit); gel(g, (1, .8, .5), (.75, .25, .07)) if i < 0 else gel(g, *GELS[i % 5]); cx, cy = 960 + 14 * hit * (rnd(i) - .5), 540
+    if t < 127.5:
+        z = lerp(1.35, 1, ss(119.9, 124, t))
+        with at(s, cx, cy, z): s.drawCircle(0, 0, 520, P(1)); s.drawCircle(0, 0, 506, P(.42)); s.drawCircle(0, 0, 190, P(.3)); bowl_text(s, 0, 0, 185, 494, ALL, k, 31, t * .12, p=P(1)); s.drawCircle(0, 0, 168, P(1, 5)); shed(s, 0, 128, .36, tw, mouth=.1, kind=0, arms=(-30, -30), chain=1, look=(sin(t * 4), 0), hair=.9)
+    else:
+        n = i + 1; sp = 0 if not br else (t - 134.75)
+        dark = s.clear(0xFFFFFFFF); s.drawCircle(cx, cy, R0 + 30 + 120 * hit, P(0, 16 * hit + 2)); s.drawCircle(cx, cy, R0, P(0)); s.drawCircle(cx, cy, R0 - 14, P(.42)); bowl_text(s, cx, cy, 300, 482, ALL, 1, 31, t * .12, p=P(1)); s.drawCircle(cx, cy, 262, P(0))
+        sc = .42 + .045 * n + .12 * hit; shed(s, cx, cy + 352 * sc * 1.05, sc, tw, mouth=.05 + .95 * au('vocals', t), kind=0, arms=(70 * hit - 10, 70 * hit - 10), flap=hit, chain=1 if n < 9 else 0, look=(0, 0), squash=.4 * hit)
+        for j, c in enumerate(CR):
+            m = clamp((n - 2) / 10 * 9 - j * .12, 0, 9); q = c[2:2 + max(0, int(m) - 1)]; len(q) > 1 and s.drawPath(smooth([(cx + a, cy + b) for a, b in q]), P(0, 5 + n * 1.0))
+    if br:                                                   # the vessel goes: shards, still carrying their words
+        s.clear(0xFFFFFFFF)
+        for j in range(64):
+            a = j * 2.39996; r0 = 90 + 52 * (j ** .5); v0 = 700 + 1500 * rnd(j, 1); r = r0 + v0 * sp; z = 50 + 70 * rnd(j, 2)
+            with at(s, 960 + cos(a) * r, 540 + sin(a) * r + 500 * sp * sp, 1 + sp * 1.5 * rnd(j, 9), 360 * rnd(j, 3) + 500 * sp * (rnd(j, 4) - .5)):
+                q = poly([(cos(b) * z * (.5 + .8 * rnd(j, b)), sin(b) * z * (.5 + .8 * rnd(j, b))) for b in (0, 1.3, 2.4, 3.9, 5.1)], True); s.drawPath(q, P(.12)); s.save(); s.clipPath(q, skia.ClipOp.kIntersect, True); [text(s, ALL[j * 17 % 700 + h * 30:][:16], -100, -40 + h * 34, 30, 'casr', P(1)) for h in range(4)]; s.restore()
+    e.glass(t, release=.3 if not br else .9, boil=4 + 8 * hit, light=1.15 * (1 - ss(134.9, 135.3, t))); return e.finish(t, weave=shake(t, 46 * hit), flash=max(0, 1 - abs(t - 134.76) * 9) if br else 0, fade=1 - ss(135.0, 135.35, t))

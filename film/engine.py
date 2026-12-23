@@ -5,6 +5,7 @@ W, H = 1920, 1080; FPS = 24
 HERE = os.path.dirname(__file__)
 VS = '#version 410\nin vec2 p; out vec2 uv; void main(){uv=p*.5+.5; gl_Position=vec4(p,0,1);}'
 FILES = dict(state='state', glass='glass', bright='bright', finish='finish')
+CAMDEF = dict(cam=(0, 1.2, -4), tgt=(0, .3, 4), fov=1.2)
 
 class Engine:
     def __init__(s, w=W, h=H):
@@ -52,6 +53,19 @@ class Engine:
         s.fresh = False; s.st = [b, a]
         s.run('glass', s.hdr, dict(state=b.color_attachments[0], gelTex=s.tex['gel'], overTex=s.tex['over']), res=(W, H),
               time=t, grain=grain, front=front, light=light, emit=emit, sandCol=sandCol, frontCol=frontCol)
+    def spectrum(s):
+        if 'spec' not in s.tex:
+            from .draw import AUD
+            b = AUD['song_bands'].astype('f4'); T = s.ctx.texture((b.shape[1], b.shape[0]), 1, np.ascontiguousarray(b).tobytes(), dtype='f4'); T.repeat_x = T.repeat_y = False; T.filter = (moderngl.LINEAR, moderngl.LINEAR); s.tex['spec'] = T
+            s.lo = s.ctx.framebuffer([s.ctx.texture((960, 540), 4, dtype='f2')]); s.lo.color_attachments[0].repeat_x = s.lo.color_attachments[0].repeat_y = False
+        return s.tex['spec']
+    def shore(s, t, grain=1., **u):
+        """the same sand, lit from the front. 'sand' layer = plan-view relief (.5 flat), 'gel' layer = upright billboard"""
+        sp = s.spectrum()
+        for k, a in s.arr.items(): s.tex[k].write(s.flip(a, k))
+        d = dict(day=.3, sun=(0, .1), plan=(-8., 0., 16., 9.), door=(0., 0., 0., 0.), doorOpen=0., bill=(0., 0., 0., 0.), sea=9., song=0., swash=0., depth=.09, sunI=1., pw=.45, ph=1.05); d.update(CAMDEF); d.update(u)
+        s.run('shore', s.lo, dict(relief=s.tex['sand'], billTex=s.tex['gel'], spec=sp), time=t, **d)
+        s.run('grainify', s.hdr, dict(src=s.lo.color_attachments[0], overTex=s.tex['over']), res=(W, H), time=t, grain=grain)
     @staticmethod
     def flip(a, k):  # skia is BGRA on little-endian and top-down
         return np.ascontiguousarray(a[::-1, :, [2, 1, 0, 3]] if SWIZ else a[::-1]).tobytes()
