@@ -57,7 +57,7 @@ def outside(e, t):
     bang = t > 27.32
     if bang: s.clear(0xFF000000)
     if 15.7 < t < 19.6: s.drawRect(RC(0, 925, W, 160), P(1)); finger(s, 'with something changed', 960, 1010, 58, ss(15.8, 17.9, t), w=8)
-    e.glass(t, wind=(26, 5) if bang else (0, 0), release=.93 if bang else .5, erode=.035 if bang else 0, boil=5 + 10 * dis)
+    e.glass(t, wind=(26, 5) if bang else (0, 0), release=.03 if bang else .5, erode=.05 if bang else 0, boil=5 + 10 * dis)
     return e.finish(t, weave=shake(t, 26 * max(0, 1 - (t - 27.32) * 1.2)) if bang else (0, 0), ca=.02 * dis, expo=1.05)
 MAR = onsets('other', 29.2, 36.4, .3)
 def ashes(e, t):
@@ -228,8 +228,8 @@ def darkroom(e, t):
     if er < .02 and dev > .3: [bowl_text(s, 960 + sway, 470, 310, 345, 'PHOTOGRAPHIA REGINA · I SEE YOU · ', dev, 34, -1.9, p=P(dev))]
     s.restore()
     if t < 89.5: caption(s, 14, t, y=1000, size=84)
-    else: caption(s, 15, t, y=1015, size=62)
-    b = er > .02; e.glass(t, release=.975 if b else .6, wind=(9 * er, -1.5 * er) if b else (0, 0), erode=.012 * er if b else 0, boil=3)
+    else: caption(o, 15, t, y=1015, size=62, col=(.95, .16, .08))
+    b = er > .02; e.glass(t, release=.012 if b else .6, wind=(11 * er, -2 * er) if b else (0, 0), erode=.05 * er if b else 0, boil=3)
     return e.finish(t, bloom=.5, vig=.9)
 def reveal(e, t):
     """the sand that blew away gets up and introduces itself"""
@@ -250,7 +250,7 @@ def reveal(e, t):
         T = [('ALL', 340, 101.62), ('THE', 610, 101.8), ('TIME!', 1000, 102.0)]
         for q, y, a in T:
             if t >= a: sz = {'ALL': 330, 'THE': 230, 'TIME!': 420}[q]; k = 1 + .4 * (1 - out(a, a + .1, t)); text(s, q, 960, y - 20, sz, 'play', P(0, 70), .5, sc=k); text(s, q, 960, y - 20, sz, 'play', P(1), .5, sc=k)
-    e.glass(t, release=.35 if emit else .15, wind=(-10 * (1 - kk), 0), emit=emit, light=(1.5 + 1.6 * glow + v * .8) if emit else .9, boil=4 + 40 * (1 - kk), attack=.4 if t < 95.2 else .85); return e.finish(t, bloom=.5 + .3 * glow, weave=wv)
+    e.glass(t, release=.35 if emit else .15, wind=(-10 * (1 - kk), 0), emit=emit, light=(1.5 + 1.6 * glow + v * .8) * ss(94.4, 94.85, t) if emit else .9, boil=4 + 40 * (1 - kk), attack=.4 if t < 95.2 else .85); return e.finish(t, bloom=.5 + .3 * glow, weave=wv)
 def sheydim(e, t):
     s, g, o = e.layers(0); tw = twos(t); bt = t / .4645; gy = 850; v = au('vocals', t)
     if t < 104.38:
@@ -272,7 +272,7 @@ def sheydim(e, t):
         if k > 0: s.drawPath(pq, P(1, a=k))
         s.restore(); text(s, 'sand' if t < 107.75 else 'voice', 960, 850, 90, 'cas', P(1), .5)
         if t > 107.75: [s.drawArc(skia.Rect.MakeLTRB(960 - r, 440 - r, 960 + r, 440 + r), a - 28, 56, False, P(.8, 8)) for r in [560 + 95 * ((t * 3 + i) % 4) for i in range(4)] for a in (0, 180)]
-        ground(s, 905); caption(s, 22, t, y=1015, size=62)
+        ground(s, 905); caption(s, 22, t, y=1050, size=56)
     e.glass(t, release=.25, boil=4); return e.finish(t, weave=(1.2 * sin(t * 11), 0))
 MY = [111.2, 112.15, 113.24, 114.33, 115.42, 116.51, 117.6, 118.68, 119.4]
 def prof(kind, inset):

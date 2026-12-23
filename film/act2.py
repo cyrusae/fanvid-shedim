@@ -42,7 +42,7 @@ def piece(e, t):
     s, g, o = e.layers(0); lin(g, [(0, (.45, .4, .75)), (.55, (.98, .62, .55)), (1, (1, .84, .6))]); u = ss(144.9, 148.0, t); z = math.exp(lerp(math.log(56), math.log(1.32), u)); r = 9 * (1 - u); q = 1 - ss(145.6, 147.6, t)
     with at(s, 960, 540, z, r): s.translate(63 * q, 15 * q); [beam_I(s, x, -15, 48 + 2 * 0, 9.4, 1, 2.6, 7) for x in (-63, 63)]; [s.drawTextBlob(b, 0, 0, P(1)) for b in scripts_()]
     if t > 147.0: finger(s, 'a piece of all we know', 960, 1035, 56, ss(147.0, 147.9, t), w=11, v=1)
-    e.glass(t, boil=2.5, release=.3, front=1.2, frontCol=(.3, .2, .13), grain=.8); return e.finish(t, bloom=.35)
+    e.glass(t, boil=2.5, release=.3, front=.5, frontCol=(.3, .2, .13), grain=.8); return e.finish(t, bloom=.35)
 def shore2(e, t):
     s, g, o = e.layers(.5); g.clear(0)
     if t < 151.75:                                      # a voice I'd rather not be lost: the wave comes, and the word stays
@@ -147,12 +147,12 @@ def sea(e, t):
     if k > 0:                                      # the piece of all-we-know, on the wing
         with at(g, 960, 560 + 700 * (1 - k) - 30 * sin(t * 2) , 1): shed(g, 0, 335, 1.0, t, mouth=.1 + .85 * v, arms=(50 + 25 * sin(t * 2.6), 50 + 25 * sin(t * 2.6)), flap=.4 + .8 * sin(t * 2.6), hair=1.2, look=(0, -.3), detail=1)
     for i in range(26): a = rnd(i, 3) * tau + t * .1; fl = .5 + .5 * abs(sin(t * 7 + i * 2)); x = 960 + (rnd(i, 1) - .5) * 1900 + 60 * sin(t * .5 + i); y = 120 + 330 * rnd(i, 2) + 14 * sin(t + i); g.save(); g.translate(x, y); g.scale(fl, 1); print_(g, 0, 0, 15 + 14 * rnd(i, 5), 180 + 14 * sin(t + i), v=1, w=.15); g.restore()
-    e.shore(t, day=lerp(.52, .62, ss(199.5, 212, t)), sun=(0, lerp(.085, .17, ss(199.5, 213, t))), sea=2, song=1.9, cam=(1.2 * sin(t * .3), 1.55 + .5 * sin(t * .4), z), tgt=(.6 * sin(t * .3 + .8), 1.65, z + 8), bill=(0, .5, z + 11, 7.6), fov=1.15)
+    e.shore(t, day=lerp(.52, .62, ss(199.5, 212, t)), sun=(0, lerp(.085, .17, ss(199.5, 213, t))), sea=2, song=1.35, cam=(1.2 * sin(t * .3), 2.0 + .4 * sin(t * .4), z), tgt=(.6 * sin(t * .3 + .8), 1.65, z + 8), bill=(0, .5, z + 11, 7.6), fov=1.15)
     return e.finish(t, bloom=.26, expo=.72, flash=.9 * (1 - ss(199.5, 200.5, t)), weave=(0, 5 * sin(t * 1.3)))
 PK = onsets('other', 214.1, 218.2, .25)
 def alone(e, t):
     s, g, o = e.layers(.5); g.clear(0); n = since(PK, t)[0] + 1; trail(s, [(960 + 40 * sin(i * .8), 1010 - i * 58) for i in range(18)], n, 40, .04, .74); b = ss(218.25, 218.5, t)
-    e.shore(t, day=.5, sun=(0, .1), sea=9.2, swash=.03 * sin(t), cam=(0, 2.9, -2.2), tgt=(0, .2, 4), fov=1.1, depth=.08); return e.finish(t, expo=.85, fade=ss(214.0, 214.5, t) * (1 - ss(218.25, 219.4, t)), weave=shake(t, 26 * b * (1 - ss(218.5, 219.4, t))), zoom=1 + .03 * b)
+    e.shore(t, day=.5, sun=(0, .1), sea=9.2, swash=.03 * sin(t), cam=(0, 2.9, -2.2), tgt=(0, .2, 4), fov=1.1, depth=.08); return e.finish(t, expo=.85, fade=(1 - ss(218.25, 219.4, t)), weave=shake(t, 26 * b * (1 - ss(218.5, 219.4, t))), zoom=1 + .03 * b)
 CRED = [(221.2, 'PHANTASMOPLASM', 'and the SHEDIM'), (223.55, 'THE SAND', 'as itself'), (225.9, 'THE CAMERA', 'as the camera'), (228.2, 'YOUR VOICE', 'as my voice')]
 def curtain(e, t):
     s, g, o = e.layers(0); tw = twos(t); bt = (t - 221.19) / .4645; bi = max(0, int(bt)); v = au('vocals', t); gy = 850; wv = (0, 0); fade = 1

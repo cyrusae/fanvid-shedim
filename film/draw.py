@@ -108,7 +108,7 @@ def since(ts, t):
     return i, (t - ts[i] if i >= 0 else 99)
 def ws(i): return PH[i]['words']
 def said(i, j=0): return ws(i)[j]['s']
-def caption(c, i, t, x=960, y=1000, size=64, v=0., maxw=1700, n='play', lead=1.15, sub=None, hold=99):
+def caption(c, i, t, x=960, y=1000, size=64, v=0., maxw=1700, n='play', lead=1.15, sub=None, hold=99, col=None):
     """words of phrase i (or slice) set in the ground, each scraped as it is sung"""
     w = ws(i)[sub] if sub else ws(i); f = font(n, size); sp = size * .32; rows = [[]]; tot = 0
     for q in w:
@@ -120,7 +120,7 @@ def caption(c, i, t, x=960, y=1000, size=64, v=0., maxw=1700, n='play', lead=1.1
         cx = x - (sum(a for _, a, _ in r) + sp * (len(r) - 1)) / 2
         for s, a, q in r:
             d = t - q['s'] + .04
-            if 0 <= d < hold: k = 1 + .35 * (1 - out(0, .14, d)); text(c, s, cx + a / 2, y, size, n, P(v), .5, sc=k)
+            if 0 <= d < hold: k = 1 + .35 * (1 - out(0, .14, d)); text(c, s, cx + a / 2, y, size, n, P(v, col=col), .5, sc=k)
             cx += a + sp
         y += size * lead
 # ---------------------------------------------------------------- cast
