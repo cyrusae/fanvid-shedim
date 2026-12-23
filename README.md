@@ -45,6 +45,8 @@ uv run python tools/stems.py "Phantasmoplasm and the Shedim (version 3c) (1).mp3
 uv run python tools/features.py    # -> build/features.npz
 uv run python tools/align.py       # -> timing/words.json
 uv run python render.py all 3      # ~5 min on an M1 -> out/shedim_master.mp4
+FILM_K=2 uv run python render.py all 2   # native 4K, ~6 min -> out/shedim_4k.mp4
+uv run python short.py render      # vertical director's commentary (needs out/shedim_master.mp4)
 uv run python render.py sheet build/x.png 10,42.5,183   # contact sheet at given times
 uv run python tools/flash.py out/shedim_master.mp4
 ```

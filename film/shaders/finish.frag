@@ -8,5 +8,5 @@ void main(){
   c*=expo*tint; c*=mix(1.,smoothstep(1.05,.25,length(d*vec2(1.,.8))),vig);
   c=c*(1.+flash*5.)+vec3(9.)*flash*flash*flash;
   c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,sat);
-  c=pow(clamp(c,0.,1.),vec3(1./2.2)); c+=(h1(vec3(uv*res,floor(time*24.)))-.5)*grainAmt; o=vec4(c*fade,1);
+  c=pow(clamp(c,0.,1.),vec3(1./2.2)); c+=(h1(vec3(floor(uv*res),floor(time*24.)))-.5)*grainAmt; o=vec4(c*fade,1);
 }

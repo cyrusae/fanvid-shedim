@@ -2,7 +2,7 @@
 import subprocess, sys, numpy as np
 f = sys.argv[1] if len(sys.argv) > 1 else 'out/shedim.mp4'; w, h = 64, 36
 b = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vf', f'scale={w}:{h}:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
-v = np.frombuffer(b, np.uint8).reshape(-1, h * w, 3) / 255.; L = (np.where(v <= .04045, v / 12.92, ((v + .055) / 1.055) ** 2.4) * [.2126, .7152, .0722]).sum(2); np.save('build/lum.npy', L)
+v = np.frombuffer(b, np.uint8).reshape(-1, h * w, 3) / 255.; L = (np.where(v <= .04045, v / 12.92, ((v + .055) / 1.055) ** 2.4) * [.2126, .7152, .0722]).sum(2); np.save('build/lum.npy', L) if len(sys.argv) < 3 else None
 n = len(L); T = np.zeros((n, h * w), np.int8); ext = L[0].copy(); d = np.zeros(h * w)     # per-cell zigzag turning points
 for i in range(1, n):
     x = L[i]; up = (x - ext >= .1) & (ext < .8) & (d <= 0); dn = (ext - x >= .1) & (x < .8) & (d >= 0)
